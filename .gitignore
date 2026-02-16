@@ -1,0 +1,31 @@
+# Fichiers de configuration sensibles
+config/database.php
+
+# Images uploadées
+assets/images/products/*
+!assets/images/products/.gitkeep
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+error_log
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.swp
+*.bak
+
+# Configuration locale
+.env
+.env.local
