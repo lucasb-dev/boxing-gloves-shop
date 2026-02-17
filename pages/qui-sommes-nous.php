@@ -57,7 +57,7 @@ include '../includes/header.php';
                 <div class="row mt-4">
                     <div class="col-md-4 text-center mb-4">
                         <i class="fas fa-user-circle fa-5x text-danger mb-3"></i>
-                        <h5>Marc Dupont</h5>
+                        <h5>Bataille Lucas</h5>
                         <p class="text-muted">Fondateur & Expert Boxe</p>
                         <p class="small">
                             15 ans d'expérience en boxe anglaise, ancien champion régional. 
@@ -66,7 +66,7 @@ include '../includes/header.php';
                     </div>
                     <div class="col-md-4 text-center mb-4">
                         <i class="fas fa-user-circle fa-5x text-danger mb-3"></i>
-                        <h5>Sophie Martin</h5>
+                        <h5>Stanislas</h5>
                         <p class="text-muted">Co-fondatrice & Responsable Qualité</p>
                         <p class="small">
                             Boxeuse professionnelle, médaillée nationale. 
@@ -75,7 +75,7 @@ include '../includes/header.php';
                     </div>
                     <div class="col-md-4 text-center mb-4">
                         <i class="fas fa-user-circle fa-5x text-danger mb-3"></i>
-                        <h5>Jean Lefebvre</h5>
+                        <h5>Titouan</h5>
                         <p class="text-muted">Co-fondateur & Coach</p>
                         <p class="small">
                             Entraîneur diplômé avec 20 ans d'expérience. 
@@ -127,7 +127,7 @@ include '../includes/header.php';
                         <h4 class="text-danger">Venum</h4>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <h4 class="text-danger">RDX</h4>
+                        <h4 class="text-danger">Winning</h4>
                     </div>
                     <div class="col-md-3 mb-3">
                         <h4 class="text-danger">Twins Special</h4>

@@ -48,73 +48,99 @@ try {
 include '../includes/header.php';
 ?>
 
-<div class="row">
-    <div class="col-12">
-        <h1 class="text-center mb-4">
-            <i class="fas fa-shopping-bag"></i> Notre Catalogue
-        </h1>
-    </div>
-</div>
-
-<!-- Barre de recherche et filtres -->
-<div class="row mb-4">
-    <div class="col-md-8 mb-3">
-        <form method="GET" action="" class="d-flex">
-            <input type="text" name="search" class="form-control" 
-                   placeholder="Rechercher un produit..." 
-                   value="<?php echo htmlspecialchars($search); ?>"
-                   id="search-input">
-            <button type="submit" class="btn btn-primary ms-2">
-                <i class="fas fa-search"></i>
-            </button>
-        </form>
-    </div>
-    <div class="col-md-4 mb-3">
-        <form method="GET" action="">
-            <select name="categorie" class="form-select" onchange="this.form.submit()">
-                <option value="">Toutes les catégories</option>
-                <option value="entrainement" <?php echo $categorie_filter === 'entrainement' ? 'selected' : ''; ?>>
-                    Entraînement
-                </option>
-                <option value="competition" <?php echo $categorie_filter === 'competition' ? 'selected' : ''; ?>>
-                    Compétition
-                </option>
-                <option value="sac" <?php echo $categorie_filter === 'sac' ? 'selected' : ''; ?>>
-                    Sac de frappe
-                </option>
-                <option value="mma" <?php echo $categorie_filter === 'mma' ? 'selected' : ''; ?>>
-                    MMA
-                </option>
-                <option value="accessoires" <?php echo $categorie_filter === 'accessoires' ? 'selected' : ''; ?>>
-                    Accessoires
-                </option>
-            </select>
-            <?php if (!empty($search)): ?>
-                <input type="hidden" name="search" value="<?php echo htmlspecialchars($search); ?>">
-            <?php endif; ?>
-        </form>
-    </div>
-</div>
-
-<!-- Affichage des filtres actifs -->
-<?php if (!empty($categorie_filter) || !empty($search)): ?>
-    <div class="row mb-3">
-        <div class="col-12">
-            <div class="alert alert-info d-flex justify-content-between align-items-center">
-                <span>
-                    <i class="fas fa-filter"></i> Filtres actifs : 
-                    <?php if (!empty($categorie_filter)): ?>
-                        <strong><?php echo htmlspecialchars($categorie_filter); ?></strong>
-                    <?php endif; ?>
-                    <?php if (!empty($search)): ?>
-                        <strong>"<?php echo htmlspecialchars($search); ?>"</strong>
-                    <?php endif; ?>
-                </span>
-                <a href="articles.php" class="btn btn-sm btn-outline-secondary">
-                    <i class="fas fa-times"></i> Effacer les filtres
-                </a>
+<!-- Header de la boutique -->
+<div class="boutique-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12">
+                <span class="section-label">Notre Collection</span>
+                <h1 class="boutique-title">BOUTIQUE</h1>
+                <p class="boutique-subtitle">Équipements professionnels sélectionnés pour vous</p>
             </div>
         </div>
+    </div>
+</div>
+
+<div class="container mt-4">
+
+<!-- Barre de recherche -->
+<div class="search-bar-container mb-4">
+    <form method="GET" action="" class="search-form">
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" name="search" class="search-input"
+                   placeholder="Rechercher un produit, une marque..."
+                   value="<?php echo htmlspecialchars($search); ?>"
+                   id="search-input">
+            <?php if (!empty($categorie_filter)): ?>
+                <input type="hidden" name="categorie" value="<?php echo htmlspecialchars($categorie_filter); ?>">
+            <?php endif; ?>
+            <button type="submit" class="search-btn">Rechercher</button>
+        </div>
+    </form>
+</div>
+
+<!-- Filtres catégories -->
+<div class="filter-bar mb-4">
+    <div class="filter-label">
+        <i class="fas fa-sliders-h me-2"></i> FILTRER
+    </div>
+    <div class="filter-buttons">
+        <a href="/boxing-gloves-shop/pages/articles.php<?php echo !empty($search) ? '?search=' . urlencode($search) : ''; ?>"
+           class="filter-btn <?php echo empty($categorie_filter) ? 'active' : ''; ?>">
+            <i class="fas fa-th me-1"></i> Tout
+        </a>
+        <a href="/boxing-gloves-shop/pages/articles.php?categorie=entrainement<?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>"
+           class="filter-btn <?php echo $categorie_filter === 'entrainement' ? 'active' : ''; ?>">
+            <i class="fas fa-dumbbell me-1"></i> Entraînement
+        </a>
+        <a href="/boxing-gloves-shop/pages/articles.php?categorie=competition<?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>"
+           class="filter-btn <?php echo $categorie_filter === 'competition' ? 'active' : ''; ?>">
+            <i class="fas fa-trophy me-1"></i> Compétition
+        </a>
+        <a href="/boxing-gloves-shop/pages/articles.php?categorie=sac<?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>"
+           class="filter-btn <?php echo $categorie_filter === 'sac' ? 'active' : ''; ?>">
+            <i class="fas fa-fist-raised me-1"></i> Sac de frappe
+        </a>
+        <a href="/boxing-gloves-shop/pages/articles.php?categorie=mma<?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>"
+           class="filter-btn <?php echo $categorie_filter === 'mma' ? 'active' : ''; ?>">
+            <i class="fas fa-hand-rock me-1"></i> MMA
+        </a>
+        <a href="/boxing-gloves-shop/pages/articles.php?categorie=accessoires<?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>"
+           class="filter-btn <?php echo $categorie_filter === 'accessoires' ? 'active' : ''; ?>">
+            <i class="fas fa-box me-1"></i> Accessoires
+        </a>
+    </div>
+
+    <!-- Résultats count -->
+    <div class="results-count">
+        <?php echo count($produits); ?> produit<?php echo count($produits) > 1 ? 's' : ''; ?>
+    </div>
+</div>
+
+<!-- Tag filtre actif -->
+<?php if (!empty($categorie_filter) || !empty($search)): ?>
+    <div class="active-filters mb-3">
+        <span class="active-filter-label"><i class="fas fa-filter me-1"></i> Filtres actifs :</span>
+        <?php if (!empty($categorie_filter)): ?>
+            <span class="active-filter-tag">
+                <?php echo htmlspecialchars($categorie_filter); ?>
+                <a href="/boxing-gloves-shop/pages/articles.php<?php echo !empty($search) ? '?search=' . urlencode($search) : ''; ?>" class="remove-filter">
+                    <i class="fas fa-times"></i>
+                </a>
+            </span>
+        <?php endif; ?>
+        <?php if (!empty($search)): ?>
+            <span class="active-filter-tag">
+                "<?php echo htmlspecialchars($search); ?>"
+                <a href="/boxing-gloves-shop/pages/articles.php<?php echo !empty($categorie_filter) ? '?categorie=' . urlencode($categorie_filter) : ''; ?>" class="remove-filter">
+                    <i class="fas fa-times"></i>
+                </a>
+            </span>
+        <?php endif; ?>
+        <a href="/boxing-gloves-shop/pages/articles.php" class="clear-all-filters">
+            <i class="fas fa-times me-1"></i> Tout effacer
+        </a>
     </div>
 <?php endif; ?>
 
@@ -178,12 +204,18 @@ include '../includes/header.php';
         <?php endforeach; ?>
     <?php else: ?>
         <div class="col-12">
-            <div class="alert alert-warning text-center">
-                <i class="fas fa-exclamation-triangle"></i>
-                Aucun produit ne correspond à vos critères de recherche.
+            <div class="empty-state text-center py-5">
+                <i class="fas fa-search fa-4x mb-3" style="color: #333;"></i>
+                <h3 style="font-family: 'Oswald', sans-serif; letter-spacing: 2px;">AUCUN RÉSULTAT</h3>
+                <p style="color: #666;">Aucun produit ne correspond à vos critères.</p>
+                <a href="/boxing-gloves-shop/pages/articles.php" class="btn-rouge mt-2">
+                    <i class="fas fa-redo me-2"></i> Voir tous les produits
+                </a>
             </div>
         </div>
     <?php endif; ?>
-</div>
+</div><!-- fin row produits -->
+
+</div><!-- fin container -->
 
 <?php include '../includes/footer.php'; ?>

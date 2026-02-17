@@ -145,6 +145,10 @@ include '../includes/header.php';
                                                    class="btn btn-sm btn-warning" title="Modifier">
                                                     <i class="fas fa-edit"></i>
                                                 </a>
+                                                <a href="gestion-images.php?id=<?php echo $produit['id']; ?>" 
+                                                   class="btn btn-sm btn-info" title="Gérer les images">
+                                                    <i class="fas fa-images"></i>
+                                                </a>
                                                 <a href="?delete=<?php echo $produit['id']; ?>" 
                                                    class="btn btn-sm btn-danger" 
                                                    onclick="return confirmDelete('<?php echo htmlspecialchars($produit['nom']); ?>');"
